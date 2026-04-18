@@ -1,0 +1,58 @@
+========================================================================
+DIAGNOSTICS EXPORT
+Data: C:\Users\abdul\OneDrive\Desktop\MSC AI\Dissertation\Project\sample_invoices.xlsx
+========================================================================
+
+--- 1) groupby('supplier_name')[indicators].mean().head(10) ---
+
+               late_payment_ratio  revenue_volatility  client_concentration  payment_growth  dispute_ratio  unpaid_ratio
+supplier_name                                                                                                           
+Supplier_1               0.214286            0.480661              0.058014        0.360470            0.0      0.214286
+Supplier_10              0.230769            0.546300              0.128992        0.972640            0.0      0.230769
+Supplier_11              0.300000            0.340291              0.175271        0.176400            0.0      0.200000
+Supplier_12              0.217391            0.720102              0.085304        0.666738            0.0      0.043478
+Supplier_2               0.157895            0.831804              0.116733        3.082148            0.0      0.157895
+Supplier_3               0.214286            0.641467              0.147286        6.883980            0.0      0.071429
+Supplier_4               0.166667            0.550774              0.075032        2.950157            0.0      0.125000
+Supplier_5               0.437500            0.830819              0.126549        2.484849            0.0      0.062500
+Supplier_6               0.181818            0.787861              0.175160        2.677322            0.0      0.181818
+Supplier_7               0.375000            0.507206              0.127186        0.552528            0.0      0.125000
+
+--- 2) nunique() per indicator column ---
+
+late_payment_ratio  10
+revenue_volatility  12
+client_concentration  12
+payment_growth  118
+dispute_ratio  1
+unpaid_ratio  11
+
+--- 3) df['risk_score'].describe() ---
+
+count    200.000000
+mean       0.296285
+std        0.100990
+min        0.163512
+25%        0.207908
+50%        0.297866
+75%        0.329860
+max        0.599648
+
+--- 4) df['anomaly_flag'].value_counts() ---
+
+anomaly_flag
+ 1    180
+-1     20
+
+--- 5) df[['top_risk_factors', 'risk_score']].head() ---
+
+                                           top_risk_factors  risk_score
+0          late_payment_ratio, unpaid_ratio, payment_growth    0.330869
+1        client_concentration, payment_growth, unpaid_ratio    0.388898
+2  revenue_volatility, payment_growth, client_concentration    0.320260
+3  late_payment_ratio, payment_growth, client_concentration    0.440028
+4  late_payment_ratio, payment_growth, client_concentration    0.220750
+
+========================================================================
+Rows in dataframe: 200
+========================================================================

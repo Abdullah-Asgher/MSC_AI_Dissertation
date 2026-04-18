@@ -1,0 +1,10 @@
+# SME Financial Risk Decision-Support System - Dependencies
+# Pinned to avoid "dtype size changed" / C extension issues; compatible with SHAP (numpy>=2)
+numpy>=2.0,<2.2
+pandas>=2.2,<3
+openpyxl>=3.1.0
+scikit-learn>=1.3.0
+shap>=0.43.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+streamlit>=1.28.0

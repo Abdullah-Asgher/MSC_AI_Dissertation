@@ -1,0 +1,195 @@
+UPLOAD SESSION REPORT — SME FINANCIAL RISK DECISION-SUPPORT
+Generated (local time): 2026-03-21 23:43:45
+Source file: Late Payment of Finance Invoice 01.06.25 - 30.11.25.xlsx
+Pipeline: preprocess → indicators → normalize → risk_score → anomalies → SHAP → insights
+
+============================================================================
+ 1. SUPPLIER-LEVEL INDICATOR VALIDATION (mean per supplier)
+============================================================================
+                                                         late_payment_ratio  revenue_volatility  client_concentration  payment_growth  unpaid_ratio
+supplier_name                                                                                                                                      
+Access Rail Solutions Limited                                           1.0            0.000000              0.643754        0.000000           0.0
+Accora Limited                                                          1.0            0.000000              1.000000        0.000000           0.0
+Acorn Care and Education Ltd / Outcomes First 1 Limited                 1.0            0.000000              0.689442        0.000000           0.0
+Ad Hoc Security UK Limited                                              1.0            0.000000              1.000000        0.000000           0.0
+Advanced New Technology Limited                                         1.0            0.000000              1.000000        0.000000           0.0
+Afghanistan and Central Asian Association (ACAA)                        1.0            0.000000              1.000000        0.000000           0.0
+African Women's Care                                                    1.0            0.000000              1.000000        0.000000           0.0
+Age UK Barnet                                                           1.0            0.666309              0.365443        0.647114           0.0
+Aidhour Limited                                                         1.0            0.000000              0.327231        0.000000           0.0
+Altia Solutions Ltd                                                     1.0            0.000000              1.000000        0.000000           0.0
+
+============================================================================
+ 2. UNIQUENESS CHECK (full dataframe, raw indicator columns)
+============================================================================
+  late_payment_ratio:  nunique = 18
+  revenue_volatility:  nunique = 91
+  client_concentration:  nunique = 123
+  payment_growth:  nunique = 173
+  unpaid_ratio:  nunique = 18
+
+============================================================================
+ 3. RISK SCORE VALIDATION
+============================================================================
+count    935.000000
+mean       0.223536
+std        0.034465
+min        0.172868
+25%        0.214328
+50%        0.215987
+75%        0.218208
+max        0.506252
+Name: risk_score, dtype: float64
+
+(risk_level missing)
+
+============================================================================
+ 4. ANOMALY DETECTION VALIDATION
+============================================================================
+anomaly_flag
+ 1    841
+-1     94
+Name: count, dtype: int64
+  Anomaly count (-1): 94
+  Percentage of anomalies: 10.05%
+
+============================================================================
+ 5. EXPLAINABILITY SANITY CHECK (first 10 rows)
+============================================================================
+                                         top_risk_factors  risk_score
+0    revenue_volatility, unpaid_ratio, late_payment_ratio    0.215875
+1    revenue_volatility, unpaid_ratio, late_payment_ratio    0.215875
+2    revenue_volatility, late_payment_ratio, unpaid_ratio    0.218208
+3    revenue_volatility, unpaid_ratio, late_payment_ratio    0.216174
+4    revenue_volatility, unpaid_ratio, late_payment_ratio    0.216174
+5    revenue_volatility, late_payment_ratio, unpaid_ratio    0.218208
+6    revenue_volatility, late_payment_ratio, unpaid_ratio    0.218208
+7    revenue_volatility, late_payment_ratio, unpaid_ratio    0.218208
+8    revenue_volatility, late_payment_ratio, unpaid_ratio    0.218208
+9  revenue_volatility, client_concentration, unpaid_ratio    0.215766
+
+============================================================================
+ 6. PAYMENT GROWTH SANITY
+============================================================================
+  min:   -252.692222
+  max:   6483.731850
+  mean:  22.448187
+  Within [-1, +1] (clipped pipeline): NO
+
+============================================================================
+ 7. FINAL SUMMARY
+============================================================================
+  Total rows: 935
+
+  Final model features (normalized columns used by IF / SHAP / risk score):
+    - late_payment_ratio_normalized
+    - revenue_volatility_normalized
+    - client_concentration_normalized
+    - payment_growth_normalized
+    - dispute_ratio_normalized
+    - unpaid_ratio_normalized
+
+  Constant columns among model features (FAIL):
+    - dispute_ratio_normalized
+
+  Confirmation: constant columns EXIST in model inputs.
+
+============================================================================
+ INDICATOR VALIDATION (full text)
+============================================================================
+========================================================================
+FINANCIAL INDICATORS - VALIDATION REPORT
+========================================================================
+Rows: 935 | Suppliers (supplier_name): 267
+
+--- Unique value count per indicator (full dataset) ---
+  late_payment_ratio: 18 unique
+  revenue_volatility: 91 unique
+  client_concentration: 123 unique
+  payment_growth: 173 unique
+  dispute_ratio: 1 unique  [CONSTANT]
+  unpaid_ratio: 18 unique
+
+--- Non-constancy check: FAIL ---
+  The following indicators are constant (or numerically flat) across all rows:
+    - dispute_ratio
+
+--- Sample per supplier (first 15 of 267) ---
+                                          supplier_name  late_payment_ratio  revenue_volatility  client_concentration  payment_growth  dispute_ratio  unpaid_ratio
+                          Access Rail Solutions Limited                 1.0            0.000000              0.643754        0.000000            0.0           0.0
+                                         Accora Limited                 1.0            0.000000              1.000000        0.000000            0.0           0.0
+Acorn Care and Education Ltd / Outcomes First 1 Limited                 1.0            0.000000              0.689442        0.000000            0.0           0.0
+                             Ad Hoc Security UK Limited                 1.0            0.000000              1.000000        0.000000            0.0           0.0
+                        Advanced New Technology Limited                 1.0            0.000000              1.000000        0.000000            0.0           0.0
+       Afghanistan and Central Asian Association (ACAA)                 1.0            0.000000              1.000000        0.000000            0.0           0.0
+                                   African Women's Care                 1.0            0.000000              1.000000        0.000000            0.0           0.0
+                                          Age UK Barnet                 1.0            0.666309              0.365443        1.635016            0.0           0.0
+                                        Aidhour Limited                 1.0            0.000000              0.327231        0.000000            0.0           0.0
+                                    Altia Solutions Ltd                 1.0            0.000000              1.000000        0.000000            0.0           0.0
+                                 Ambitious About Autism                 1.0            0.000000              0.153172        0.000000            0.0           0.0
+                 Application Labs Ltd T/A Sherpa Online                 1.0            0.000000              1.000000        0.000000            0.0           0.0
+                                     Arkley Association                 1.0            0.000000              1.000000        0.000000            0.0           0.0
+                                     Art Against Knives                 1.0            0.000000              1.000000        0.000000            0.0           0.0
+                         Arts Depot Productions Limited                 1.0            0.000000              1.000000        0.000000            0.0           0.0
+
+--- Summary statistics (all rows) ---
+                      nunique  count       mean         std         min       25%       50%       75%          max
+late_payment_ratio         18  935.0   0.916578    0.207093    0.000000  0.978723  1.000000  1.000000     1.000000
+revenue_volatility         91  935.0   2.100892    7.589600   -8.250533  0.000000  0.509081  1.144439    58.069703
+client_concentration      123  935.0   0.840939    2.154138   -2.748428  0.141929  0.371429  0.946447    22.693204
+payment_growth            173  935.0  22.448187  367.594911 -252.692222  0.000000  0.000000  0.977784  6483.731850
+dispute_ratio               1  935.0   0.000000    0.000000    0.000000  0.000000  0.000000  0.000000     0.000000
+unpaid_ratio               18  935.0   0.086631    0.212175    0.000000  0.000000  0.000000  0.021277     1.000000
+========================================================================
+
+============================================================================
+ RISK SCORE VERIFICATION (full text)
+============================================================================
+========================================================================
+RISK SCORE - VERIFICATION REPORT
+========================================================================
+Rows (valid scores): 935
+Scores were recomputed via compute_risk_scores() before verification.
+
+--- Summary statistics ---
+  min:    0.172868
+  max:    0.506252
+  mean:   0.223536
+  median: 0.215987
+  std:    0.034447
+  range (max - min): 0.333384
+  nunique: 299
+
+--- Variation check ---
+  PASS: Risk scores vary across the dataset (nunique > 1, range and std above tolerance).
+
+--- Distribution (histogram, 20 bins on [0, 1]) ---
+  [0.150, 0.200): 20
+  [0.200, 0.250): 851
+  [0.250, 0.300): 4
+  [0.300, 0.350): 52
+  [0.350, 0.400): 3
+  [0.500, 0.550): 5
+========================================================================
+
+============================================================================
+ SHAP TOP-FACTOR DIVERSITY
+============================================================================
+  Rows with top_risk_factors: 935
+  Distinct top-factor patterns: 30
+  Uniqueness ratio: 3.21%
+
+============================================================================
+ GENERATED INSIGHTS (natural language)
+============================================================================
+**Overall financial risk level: Medium** (blended 0-1 score 0.54 from composite 0.22 and peak indicator stress).
+
+Several risk dimensions merit attention.
+
+The most pressing signals show that Late payments are substantially elevated, indicating acute cash-flow pressure.
+
+In combination, these factors suggest tightening controls on payments, disputes, and collections would materially improve resilience.
+
+============================================================================
+ END OF REPORT
+============================================================================

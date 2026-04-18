@@ -1,0 +1,235 @@
+UPLOAD SESSION REPORT — SME FINANCIAL RISK DECISION-SUPPORT
+Generated (local time): 2026-03-21 23:58:15
+Source file: Late Payment of Finance Invoice 01.06.25 - 30.11.25.xlsx
+Pipeline: preprocess → indicators → normalize → risk_score → anomalies → SHAP → insights
+Final model features (normalized column names; dispute_ratio excluded): late_payment_ratio_normalized, revenue_volatility_normalized, client_concentration_normalized, payment_growth_normalized, unpaid_ratio_normalized
+
+============================================================================
+ 1. SUPPLIER-LEVEL INDICATOR VALIDATION (mean per supplier)
+============================================================================
+                                                         late_payment_ratio  revenue_volatility  client_concentration  payment_growth  unpaid_ratio
+supplier_name                                                                                                                                      
+Access Rail Solutions Limited                                           1.0            0.000000              0.643754        0.000000           0.0
+Accora Limited                                                          1.0            0.000000              1.000000        0.000000           0.0
+Acorn Care and Education Ltd / Outcomes First 1 Limited                 1.0            0.000000              0.689442        0.000000           0.0
+Ad Hoc Security UK Limited                                              1.0            0.000000              1.000000        0.000000           0.0
+Advanced New Technology Limited                                         1.0            0.000000              1.000000        0.000000           0.0
+Afghanistan and Central Asian Association (ACAA)                        1.0            0.000000              1.000000        0.000000           0.0
+African Women's Care                                                    1.0            0.000000              1.000000        0.000000           0.0
+Age UK Barnet                                                           1.0            0.666309              0.365443        0.329606           0.0
+Aidhour Limited                                                         1.0            0.000000              0.327231        0.000000           0.0
+Altia Solutions Ltd                                                     1.0            0.000000              1.000000        0.000000           0.0
+
+============================================================================
+ 2. UNIQUENESS CHECK (full dataframe, raw indicator columns)
+============================================================================
+  late_payment_ratio:  nunique = 2
+  revenue_volatility:  nunique = 91
+  client_concentration:  nunique = 123
+  payment_growth:  nunique = 101
+  unpaid_ratio:  nunique = 18
+
+============================================================================
+ 3. RISK SCORE VALIDATION
+============================================================================
+count    935.000000
+mean       0.379087
+std        0.077214
+min        0.200000
+25%        0.349107
+50%        0.354348
+75%        0.439908
+max        0.740000
+Name: risk_score, dtype: float64
+
+risk_level value counts (bands: Low < 0.3 | Medium 0.3–0.5 | High > 0.5):
+  Low Risk: 125
+  Medium Risk: 770
+  High Risk: 40
+
+
+============================================================================
+ 4. ANOMALY DETECTION VALIDATION
+============================================================================
+anomaly_flag
+ 1    863
+-1     72
+Name: count, dtype: int64
+  Anomaly count (-1): 72
+  Percentage of anomalies: 7.70%
+
+============================================================================
+ 5. EXPLAINABILITY SANITY CHECK (first 10 rows)
+============================================================================
+                                     top_risk_factors  risk_score   risk_level
+0    payment_growth, unpaid_ratio, revenue_volatility    0.351547  Medium Risk
+1    payment_growth, unpaid_ratio, revenue_volatility    0.351547  Medium Risk
+2    payment_growth, unpaid_ratio, revenue_volatility    0.354348  Medium Risk
+3    payment_growth, unpaid_ratio, revenue_volatility    0.351906  Medium Risk
+4    payment_growth, unpaid_ratio, revenue_volatility    0.351906  Medium Risk
+5    payment_growth, unpaid_ratio, revenue_volatility    0.354348  Medium Risk
+6    payment_growth, unpaid_ratio, revenue_volatility    0.354348  Medium Risk
+7    payment_growth, unpaid_ratio, revenue_volatility    0.354348  Medium Risk
+8    payment_growth, unpaid_ratio, revenue_volatility    0.354348  Medium Risk
+9  payment_growth, unpaid_ratio, client_concentration    0.451369  Medium Risk
+
+============================================================================
+ 6. PAYMENT GROWTH SANITY
+============================================================================
+  min:   -1.000000
+  max:   1.000000
+  mean:  0.076749
+  Within [-1, +1] (clipped pipeline): YES
+
+============================================================================
+ 7. FINAL SUMMARY
+============================================================================
+  Total rows: 935
+
+  Final model features (normalized columns used by IF / SHAP / risk score):
+    - late_payment_ratio_normalized
+    - revenue_volatility_normalized
+    - client_concentration_normalized
+    - payment_growth_normalized
+    - unpaid_ratio_normalized
+
+  Confirmation: no constant columns among model normalized features (PASS).
+
+============================================================================
+ INDICATOR VALIDATION (full text)
+============================================================================
+========================================================================
+FINANCIAL INDICATORS - VALIDATION REPORT
+========================================================================
+Rows: 935 | Suppliers (supplier_name): 267
+
+--- Unique value count per indicator (full dataset) ---
+  late_payment_ratio: 2 unique
+  revenue_volatility: 91 unique
+  client_concentration: 123 unique
+  payment_growth: 101 unique
+  unpaid_ratio: 18 unique
+
+--- Non-constancy check: PASS (each indicator has >1 distinct value) ---
+
+--- Sample per supplier (first 15 of 267) ---
+                                          supplier_name  late_payment_ratio  revenue_volatility  client_concentration  payment_growth  unpaid_ratio
+                          Access Rail Solutions Limited                 1.0            0.000000              0.643754             0.0           0.0
+                                         Accora Limited                 1.0            0.000000              1.000000             0.0           0.0
+Acorn Care and Education Ltd / Outcomes First 1 Limited                 1.0            0.000000              0.689442             0.0           0.0
+                             Ad Hoc Security UK Limited                 1.0            0.000000              1.000000             0.0           0.0
+                        Advanced New Technology Limited                 1.0            0.000000              1.000000             0.0           0.0
+       Afghanistan and Central Asian Association (ACAA)                 1.0            0.000000              1.000000             0.0           0.0
+                                   African Women's Care                 1.0            0.000000              1.000000             0.0           0.0
+                                          Age UK Barnet                 1.0            0.666309              0.365443             1.0           0.0
+                                        Aidhour Limited                 1.0            0.000000              0.327231             0.0           0.0
+                                    Altia Solutions Ltd                 1.0            0.000000              1.000000             0.0           0.0
+                                 Ambitious About Autism                 1.0            0.000000              0.153172             0.0           0.0
+                 Application Labs Ltd T/A Sherpa Online                 1.0            0.000000              1.000000             0.0           0.0
+                                     Arkley Association                 1.0            0.000000              1.000000             0.0           0.0
+                                     Art Against Knives                 1.0            0.000000              1.000000             0.0           0.0
+                         Arts Depot Productions Limited                 1.0            0.000000              1.000000             0.0           0.0
+
+--- late_payment_ratio (paid + both dates only; unpaid / missing dates excluded) ---
+  Invoice rows eligible for ratio: 854 | late among them: 854
+  Overall (row-level, eligible only): 1.0000 late fraction
+
+  Distribution — one value per supplier (describe):
+  count    267.000000
+  mean       0.936330
+  std        0.244623
+  min        0.000000
+  25%        1.000000
+  50%        1.000000
+  75%        1.000000
+  max        1.000000
+
+  Supplier count by ratio band (0,0.2] (0.2,0.4] … (0.8,1.0]:
+  late_payment_ratio
+  (-0.001, 0.2]     17
+  (0.2, 0.4]         0
+  (0.4, 0.6]         0
+  (0.6, 0.8]         0
+  (0.8, 1.0]       250
+
+--- payment_growth (MoM monthly revenue per supplier; clipped [-1, 1]) ---
+  Formula: (current_month - previous_month) / max(previous_month, ε); non-finite → 0; first supplier-month → 0.
+  min:  -1.000000
+  max:  1.000000
+  mean: 0.076749
+  All values in [-1, 1]: YES
+
+--- Summary statistics (all rows) ---
+                      nunique  count      mean       std       min       25%       50%       75%        max
+late_payment_ratio          2  935.0  0.973262  0.161403  0.000000  1.000000  1.000000  1.000000   1.000000
+revenue_volatility         91  935.0  2.100892  7.589600 -8.250533  0.000000  0.509081  1.144439  58.069703
+client_concentration      123  935.0  0.840939  2.154138 -2.748428  0.141929  0.371429  0.946447  22.693204
+payment_growth            101  935.0  0.076749  0.626916 -1.000000  0.000000  0.000000  0.549883   1.000000
+unpaid_ratio               18  935.0  0.086631  0.212175  0.000000  0.000000  0.000000  0.021277   1.000000
+========================================================================
+
+============================================================================
+ RISK SCORE VERIFICATION (full text)
+============================================================================
+========================================================================
+RISK SCORE - VERIFICATION REPORT
+========================================================================
+Rows (valid scores): 935
+Scores were recomputed via compute_risk_scores() before verification.
+
+--- Summary statistics ---
+  min:    0.200000
+  max:    0.740000
+  mean:   0.379087
+  median: 0.354348
+  std:    0.077173
+  range (max - min): 0.540000
+  nunique: 280
+
+--- risk_level distribution (from risk_score) ---
+  Bands: Low Risk < 0.3 | Medium Risk 0.3–0.5 | High Risk > 0.5
+  Low Risk: 125 (13.37%)
+  Medium Risk: 770 (82.35%)
+  High Risk: 40 (4.28%)
+
+--- Variation check ---
+  PASS: Risk scores vary across the dataset (nunique > 1, range and std above tolerance).
+
+--- Distribution (histogram, 20 bins on [0, 1]) ---
+  [0.200, 0.250): 54
+  [0.250, 0.300): 71
+  [0.300, 0.350): 119
+  [0.350, 0.400): 399
+  [0.400, 0.450): 67
+  [0.450, 0.500): 185
+  [0.500, 0.550): 8
+  [0.550, 0.600): 24
+  [0.600, 0.650): 6
+  [0.700, 0.750): 2
+========================================================================
+
+============================================================================
+ SHAP TOP-FACTOR DIVERSITY
+============================================================================
+  Rows with top_risk_factors: 935
+  Distinct top-factor patterns: 21
+  Uniqueness ratio: 2.25%
+
+============================================================================
+ GENERATED INSIGHTS (natural language)
+============================================================================
+**Risk level: Medium Risk** (mean composite risk score **0.38** on a 0-1 scale).
+
+*Medium risk is evident, driven chiefly by increasing payment delays and noticeable swings in payment volumes.*
+
+**Top contributing factors** (by mean normalized level): Late payment ratio and Month-over-month payment growth.
+
+Multiple risk signals are elevated and should be prioritised.
+
+The most pressing signals show that Late payments are substantially elevated, indicating acute cash-flow pressure. Additionally, payment volumes swing noticeably month to month and merit monitoring.
+
+Taken together, the strongest pressures sit in Late payment ratio; addressing these areas first would most reduce financial exposure.
+
+============================================================================
+ END OF REPORT
+============================================================================

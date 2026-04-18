@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="330" viewBox="0 0 1600 330" font-family="Arial, Helvetica, sans-serif">
+  <title>AI-based financial risk decision-support system architecture</title>
+  <desc>Left-to-right pipeline with baseline comparison block for MSc dissertation figures.</desc>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#1a1a1a"/>
+    </marker>
+    <marker id="arrowheadGrey" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto">
+      <polygon points="0 0, 6 2, 0 4" fill="#555"/>
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <style>
+    .box { fill: #f4f4f4; stroke: #1a1a1a; stroke-width: 1.25; }
+    .box-baseline { fill: #ececec; stroke: #1a1a1a; stroke-width: 1.25; }
+    .h1 { font-size: 9.5px; font-weight: bold; fill: #111; }
+    .h2 { font-size: 8px; fill: #333; }
+    .arrow-main { stroke: #1a1a1a; stroke-width: 1.15; fill: none; marker-end: url(#arrowhead); }
+    .arrow-feed { stroke: #555555; stroke-width: 1; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrowheadGrey); }
+    .note { font-size: 7.5px; fill: #555; font-style: italic; }
+  </style>
+
+  <!-- Row 1: main pipeline. Box width 174, gap 20, margin 28 -->
+  <g id="pipeline">
+    <!-- 1 Input -->
+    <rect class="box" x="28" y="32" width="174" height="158" rx="2"/>
+    <text class="h1" x="115" y="52" text-anchor="middle">Input Data</text>
+    <text class="h2" x="115" y="68" text-anchor="middle">(Invoice &amp; Payment Data:</text>
+    <text class="h2" x="115" y="80" text-anchor="middle">Real, Balanced,</text>
+    <text class="h2" x="115" y="92" text-anchor="middle">High-Risk Datasets)</text>
+
+    <!-- 2 Preprocessing -->
+    <rect class="box" x="222" y="32" width="174" height="158" rx="2"/>
+    <text class="h1" x="309" y="58" text-anchor="middle">Data Preprocessing</text>
+    <text class="h2" x="309" y="76" text-anchor="middle">Cleaning, date parsing,</text>
+    <text class="h2" x="309" y="88" text-anchor="middle">derived features</text>
+    <text class="h2" x="309" y="100" text-anchor="middle">(days_to_pay, flags)</text>
+
+    <!-- 3 Indicators -->
+    <rect class="box" x="416" y="32" width="174" height="158" rx="2"/>
+    <text class="h1" x="503" y="54" text-anchor="middle">Indicator Engine</text>
+    <text class="h2" x="503" y="70" text-anchor="middle">(late_payment_ratio,</text>
+    <text class="h2" x="503" y="82" text-anchor="middle">revenue_volatility,</text>
+    <text class="h2" x="503" y="94" text-anchor="middle">client_concentration,</text>
+    <text class="h2" x="503" y="106" text-anchor="middle">payment_growth,</text>
+    <text class="h2" x="503" y="118" text-anchor="middle">unpaid_ratio)</text>
+
+    <!-- 4 Normalization -->
+    <rect class="box" x="610" y="32" width="174" height="158" rx="2"/>
+    <text class="h1" x="697" y="64" text-anchor="middle">Normalization Layer</text>
+    <text class="h2" x="697" y="84" text-anchor="middle">Min-Max scaling (0-1)</text>
+
+    <!-- 5 Risk scoring -->
+    <rect class="box" x="804" y="32" width="174" height="158" rx="2"/>
+    <text class="h1" x="891" y="56" text-anchor="middle">Risk Scoring Module</text>
+    <text class="h2" x="891" y="72" text-anchor="middle">Composite risk score +</text>
+    <text class="h2" x="891" y="84" text-anchor="middle">risk levels (Low /</text>
+    <text class="h2" x="891" y="96" text-anchor="middle">Medium / High)</text>
+
+    <!-- 6 Anomaly -->
+    <rect class="box" x="998" y="32" width="174" height="158" rx="2"/>
+    <text class="h1" x="1085" y="58" text-anchor="middle">Anomaly Detection</text>
+    <text class="h2" x="1085" y="76" text-anchor="middle">Isolation Forest</text>
+    <text class="h2" x="1085" y="90" text-anchor="middle">Unsupervised detection</text>
+
+    <!-- 7 SHAP -->
+    <rect class="box" x="1192" y="32" width="174" height="158" rx="2"/>
+    <text class="h1" x="1279" y="70" text-anchor="middle">Explainability</text>
+    <text class="h2" x="1279" y="90" text-anchor="middle">SHAP feature contribution</text>
+
+    <!-- 8 Insights (right end): 1192+174=1366 -->
+    <rect class="box" x="1386" y="32" width="186" height="158" rx="2"/>
+    <text class="h1" x="1479" y="64" text-anchor="middle">Insight Generator</text>
+    <text class="h2" x="1479" y="84" text-anchor="middle">Rule-based natural</text>
+    <text class="h2" x="1479" y="96" text-anchor="middle">language insights</text>
+  </g>
+
+  <!-- Main horizontal arrows (y = 111 = center of 32+158) -->
+  <line class="arrow-main" x1="202" y1="111" x2="220" y2="111"/>
+  <line class="arrow-main" x1="396" y1="111" x2="414" y2="111"/>
+  <line class="arrow-main" x1="590" y1="111" x2="608" y2="111"/>
+  <line class="arrow-main" x1="784" y1="111" x2="802" y2="111"/>
+  <line class="arrow-main" x1="978" y1="111" x2="996" y2="111"/>
+  <line class="arrow-main" x1="1172" y1="111" x2="1190" y2="111"/>
+  <line class="arrow-main" x1="1366" y1="111" x2="1384" y2="111"/>
+
+  <!-- Baseline block (row 2) -->
+  <rect class="box-baseline" x="420" y="228" width="760" height="82" rx="2"/>
+  <text class="h1" x="800" y="258" text-anchor="middle">Baseline Comparison (Rule-Based Threshold Method)</text>
+  <text class="h2" x="800" y="278" text-anchor="middle">Thresholds on normalized features to baseline_risk_flag; overlap with model High Risk (risk_level)</text>
+  <text class="h2" x="800" y="292" text-anchor="middle">Evaluation path only - does not replace risk score or Isolation Forest</text>
+
+  <!-- Feed lines from Normalization & Risk scoring to baseline -->
+  <line class="arrow-feed" x1="697" y1="190" x2="697" y2="226"/>
+  <line class="arrow-feed" x1="891" y1="190" x2="891" y2="226"/>
+
+  <text class="note" x="697" y="222" text-anchor="middle">normalized features</text>
+  <text class="note" x="891" y="222" text-anchor="middle">risk labels</text>
+</svg>

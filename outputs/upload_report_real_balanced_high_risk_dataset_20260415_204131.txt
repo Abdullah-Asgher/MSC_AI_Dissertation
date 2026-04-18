@@ -1,0 +1,240 @@
+UPLOAD SESSION REPORT — SME FINANCIAL RISK DECISION-SUPPORT
+Generated (local time): 2026-04-15 20:41:31
+Source file: real_balanced_high_risk_dataset.xlsx
+Pipeline: preprocess → indicators → normalize → risk_score → anomalies → SHAP → insights
+Final model features (normalized column names; dispute_ratio excluded): late_payment_ratio_normalized, revenue_volatility_normalized, client_concentration_normalized, payment_growth_normalized, unpaid_ratio_normalized
+
+============================================================================
+ 1. SUPPLIER-LEVEL INDICATOR VALIDATION (mean per supplier)
+============================================================================
+               late_payment_ratio  revenue_volatility  client_concentration  payment_growth  unpaid_ratio
+supplier_name                                                                                            
+Supplier_1               0.000000            0.551505              0.159693        0.223737      0.250000
+Supplier_10              0.800000            0.731977              0.135702        0.245234      0.210526
+Supplier_11              0.000000            0.853463              0.155475        0.227025      0.000000
+Supplier_12              0.000000            1.129613              0.356435        0.285834      0.650000
+Supplier_2               1.000000            1.055434              0.380272        0.283221      0.736842
+Supplier_3               1.000000            0.457297              0.081020        0.347028      0.217391
+Supplier_4               1.000000            0.543082              0.107684        0.314408      0.235294
+Supplier_5               0.000000            1.215427              0.343930        0.266755      0.733333
+Supplier_6               0.000000            0.444517              0.165923       -0.005669      0.111111
+Supplier_7               0.315789            0.453912              0.096504        0.231840      0.173913
+
+============================================================================
+ 2. UNIQUENESS CHECK (full dataframe, raw indicator columns)
+============================================================================
+  late_payment_ratio:  nunique = 5
+  revenue_volatility:  nunique = 12
+  client_concentration:  nunique = 12
+  payment_growth:  nunique = 90
+  unpaid_ratio:  nunique = 12
+
+============================================================================
+ 3. RISK SCORE VALIDATION
+============================================================================
+count    200.000000
+mean       0.485172
+std        0.221149
+min        0.124488
+25%        0.323149
+50%        0.462322
+75%        0.674413
+max        0.958492
+Name: risk_score, dtype: float64
+
+risk_level value counts (bands: Low < 0.3 | Medium 0.3–0.5 | High > 0.5):
+  Low Risk: 39
+  Medium Risk: 84
+  High Risk: 77
+
+
+============================================================================
+ 4. ANOMALY DETECTION VALIDATION
+============================================================================
+anomaly_flag
+ 1    180
+-1     20
+Name: count, dtype: int64
+  Anomaly count (-1): 20
+  Percentage of anomalies: 10.00%
+
+============================================================================
+ 5. EXPLAINABILITY SANITY CHECK (first 10 rows)
+============================================================================
+                                               top_risk_factors  risk_score   risk_level
+0            client_concentration, payment_growth, unpaid_ratio    0.943403    High Risk
+1            payment_growth, unpaid_ratio, client_concentration    0.221467     Low Risk
+2            client_concentration, payment_growth, unpaid_ratio    0.958492    High Risk
+3  revenue_volatility, client_concentration, late_payment_ratio    0.499946  Medium Risk
+4              payment_growth, revenue_volatility, unpaid_ratio    0.620543    High Risk
+5      payment_growth, client_concentration, late_payment_ratio    0.738234    High Risk
+6              unpaid_ratio, late_payment_ratio, payment_growth    0.328980  Medium Risk
+7        revenue_volatility, unpaid_ratio, client_concentration    0.201820     Low Risk
+8        payment_growth, late_payment_ratio, revenue_volatility    0.266788     Low Risk
+9      payment_growth, client_concentration, late_payment_ratio    0.738234    High Risk
+
+============================================================================
+ 6. PAYMENT GROWTH SANITY
+============================================================================
+  min:   -0.987371
+  max:   1.000000
+  mean:  0.240840
+  Within [-1, +1] (clipped pipeline): YES
+
+============================================================================
+ 7. FINAL SUMMARY
+============================================================================
+  Total rows: 200
+
+  Final model features (normalized columns used by IF / SHAP / risk score):
+    - late_payment_ratio_normalized
+    - revenue_volatility_normalized
+    - client_concentration_normalized
+    - payment_growth_normalized
+    - unpaid_ratio_normalized
+
+  Confirmation: no constant columns among model normalized features (PASS).
+
+============================================================================
+ INDICATOR VALIDATION (full text)
+============================================================================
+========================================================================
+FINANCIAL INDICATORS - VALIDATION REPORT
+========================================================================
+Rows: 200 | Suppliers (supplier_name): 12
+
+--- Unique value count per indicator (full dataset) ---
+  late_payment_ratio: 5 unique
+  revenue_volatility: 12 unique
+  client_concentration: 12 unique
+  payment_growth: 90 unique
+  unpaid_ratio: 12 unique
+
+--- Non-constancy check: PASS (each indicator has >1 distinct value) ---
+
+--- Sample per supplier (first 12 of 12) ---
+supplier_name  late_payment_ratio  revenue_volatility  client_concentration  payment_growth  unpaid_ratio
+   Supplier_1            0.000000            0.551505              0.159693        0.168695      0.250000
+  Supplier_10            0.800000            0.731977              0.135702       -0.115108      0.210526
+  Supplier_11            0.000000            0.853463              0.155475        0.596348      0.000000
+  Supplier_12            0.000000            1.129613              0.356435        1.000000      0.650000
+   Supplier_2            1.000000            1.055434              0.380272        0.850057      0.736842
+   Supplier_3            1.000000            0.457297              0.081020       -0.324991      0.217391
+   Supplier_4            1.000000            0.543082              0.107684        0.090515      0.235294
+   Supplier_5            0.000000            1.215427              0.343930       -0.532415      0.733333
+   Supplier_6            0.000000            0.444517              0.165923        0.290608      0.111111
+   Supplier_7            0.315789            0.453912              0.096504       -0.010397      0.173913
+   Supplier_8            1.000000            0.850128              0.348654       -0.434993      0.571429
+   Supplier_9            0.916667            0.537728              0.138095        1.000000      0.200000
+
+--- late_payment_ratio (paid + both dates only; unpaid / missing dates excluded) ---
+  Invoice rows eligible for ratio: 130 | late among them: 71
+  Overall (row-level, eligible only): 0.5462 late fraction
+
+  Distribution — one value per supplier (describe):
+  count    12.000000
+  mean      0.502705
+  std       0.481235
+  min       0.000000
+  25%       0.000000
+  50%       0.557895
+  75%       1.000000
+  max       1.000000
+
+  Supplier count by ratio band (0,0.2] (0.2,0.4] … (0.8,1.0]:
+  late_payment_ratio
+  (-0.001, 0.2]    5
+  (0.2, 0.4]       1
+  (0.4, 0.6]       0
+  (0.6, 0.8]       1
+  (0.8, 1.0]       5
+
+--- payment_growth (MoM monthly revenue per supplier; clipped [-1, 1]) ---
+  Formula: (current_month - previous_month) / max(previous_month, ε); non-finite → 0; first supplier-month → 0.
+  min:  -0.987371
+  max:  1.000000
+  mean: 0.240840
+  All values in [-1, 1]: YES
+
+--- Summary statistics (all rows) ---
+                      nunique  count      mean       std       min       25%       50%       75%       max
+late_payment_ratio          5  200.0  0.546066  0.450685  0.000000  0.000000  0.800000  1.000000  1.000000
+revenue_volatility         12  200.0  0.737548  0.273381  0.444517  0.457297  0.731977  1.055434  1.215427
+client_concentration       12  200.0  0.202718  0.115094  0.081020  0.107684  0.155475  0.348654  0.380272
+payment_growth             90  200.0  0.240840  0.654469 -0.987371 -0.288181  0.090515  1.000000  1.000000
+unpaid_ratio               12  200.0  0.350000  0.244855  0.000000  0.200000  0.217391  0.650000  0.736842
+========================================================================
+
+============================================================================
+ RISK SCORE VERIFICATION (full text)
+============================================================================
+========================================================================
+RISK SCORE - VERIFICATION REPORT
+========================================================================
+Rows (valid scores): 200
+Scores were recomputed via compute_risk_scores() before verification.
+
+--- Summary statistics ---
+  min:    0.124488
+  max:    0.958492
+  mean:   0.485172
+  median: 0.462322
+  std:    0.220595
+  range (max - min): 0.834004
+  nunique: 112
+
+--- risk_level distribution (from risk_score) ---
+  Bands: Low Risk < 0.3 | Medium Risk 0.3–0.5 | High Risk > 0.5
+  Low Risk: 39 (19.50%)
+  Medium Risk: 84 (42.00%)
+  High Risk: 77 (38.50%)
+
+--- Variation check ---
+  PASS: Risk scores vary across the dataset (nunique > 1, range and std above tolerance).
+
+--- Distribution (histogram, 20 bins on [0, 1]) ---
+  [0.100, 0.150): 5
+  [0.150, 0.200): 12
+  [0.200, 0.250): 14
+  [0.250, 0.300): 8
+  [0.300, 0.350): 28
+  [0.350, 0.400): 17
+  [0.400, 0.450): 12
+  [0.450, 0.500): 27
+  [0.500, 0.550): 11
+  [0.550, 0.600): 4
+  [0.600, 0.650): 7
+  [0.650, 0.700): 8
+  [0.700, 0.750): 18
+  [0.750, 0.800): 11
+  [0.800, 0.850): 5
+  [0.850, 0.900): 4
+  [0.900, 0.950): 2
+  [0.950, 1.000): 7
+========================================================================
+
+============================================================================
+ SHAP TOP-FACTOR DIVERSITY
+============================================================================
+  Rows with top_risk_factors: 200
+  Distinct top-factor patterns: 40
+  Uniqueness ratio: 20.00%
+
+============================================================================
+ GENERATED INSIGHTS (natural language)
+============================================================================
+**Risk level: Medium Risk** (mean composite risk score **0.49** on a 0-1 scale).
+
+*Medium risk is evident, driven chiefly by noticeable swings in payment volumes, notable payment delays, and a growing share of unpaid invoices.*
+
+**Top contributing factors** (by mean normalized level): Month-over-month payment growth, Late payment ratio, and Unpaid invoice ratio.
+
+Several risk dimensions merit attention.
+
+Additionally, payment volumes swing noticeably month to month and merit monitoring; Late payments are moderately elevated, which can strain working capital; a notable portion of invoices remain unpaid, suggesting collection or liquidity drag; spend is moderately concentrated on a few large invoices within supplier relationships; and spend shows notable month-to-month variability, complicating forecasting.
+
+In combination, these factors suggest tightening controls on payments and collections would materially improve resilience.
+
+============================================================================
+ END OF REPORT
+============================================================================

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="952" viewBox="0 0 480 952" font-family="Arial, Helvetica, sans-serif">
+  <title>AI-based financial risk decision-support pipeline (portrait)</title>
+  <desc>Vertical layout for narrow single-column Word figures (MSc dissertation).</desc>
+
+  <defs>
+    <marker id="arrowEndDown" markerWidth="6" markerHeight="6" refX="3" refY="6" orient="auto">
+      <polygon points="0 0, 6 3, 0 6" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <style>
+    .box { fill: #f4f4f4; stroke: #1a1a1a; stroke-width: 1.25; }
+    .box-baseline { fill: #ececec; stroke: #1a1a1a; stroke-width: 1.25; }
+    .h1 { font-size: 10px; font-weight: bold; fill: #111; }
+    .h2 { font-size: 8.5px; fill: #333; }
+    .arrow-v { stroke: #1a1a1a; stroke-width: 1.15; fill: none; marker-end: url(#arrowEndDown); }
+    .note { font-size: 8px; fill: #444; font-style: italic; }
+  </style>
+
+  <!-- Center x=240, box x=40 w=400, vertical pitch 100, box height 88 -->
+  <g id="stack">
+    <rect class="box" x="40" y="20" width="400" height="88" rx="2"/>
+    <text class="h1" x="240" y="44" text-anchor="middle">Input Data</text>
+    <text class="h2" x="240" y="60" text-anchor="middle">(Invoice &amp; Payment Data:</text>
+    <text class="h2" x="240" y="74" text-anchor="middle">Real, Balanced, High-Risk Datasets)</text>
+
+    <rect class="box" x="40" y="120" width="400" height="88" rx="2"/>
+    <text class="h1" x="240" y="146" text-anchor="middle">Data Preprocessing</text>
+    <text class="h2" x="240" y="164" text-anchor="middle">Cleaning, date parsing, derived features</text>
+    <text class="h2" x="240" y="178" text-anchor="middle">(days_to_pay, flags)</text>
+
+    <rect class="box" x="40" y="220" width="400" height="88" rx="2"/>
+    <text class="h1" x="240" y="242" text-anchor="middle">Indicator Engine</text>
+    <text class="h2" x="240" y="258" text-anchor="middle">(late_payment_ratio, revenue_volatility,</text>
+    <text class="h2" x="240" y="272" text-anchor="middle">client_concentration, payment_growth, unpaid_ratio)</text>
+
+    <rect class="box" x="40" y="320" width="400" height="88" rx="2"/>
+    <text class="h1" x="240" y="350" text-anchor="middle">Normalization Layer</text>
+    <text class="h2" x="240" y="370" text-anchor="middle">Min-Max scaling (0-1)</text>
+
+    <rect class="box" x="40" y="420" width="400" height="88" rx="2"/>
+    <text class="h1" x="240" y="446" text-anchor="middle">Risk Scoring Module</text>
+    <text class="h2" x="240" y="464" text-anchor="middle">Composite risk score + risk levels</text>
+    <text class="h2" x="240" y="478" text-anchor="middle">(Low / Medium / High)</text>
+
+    <rect class="box" x="40" y="520" width="400" height="88" rx="2"/>
+    <text class="h1" x="240" y="548" text-anchor="middle">Anomaly Detection</text>
+    <text class="h2" x="240" y="566" text-anchor="middle">Isolation Forest</text>
+    <text class="h2" x="240" y="582" text-anchor="middle">Unsupervised detection</text>
+
+    <rect class="box" x="40" y="620" width="400" height="88" rx="2"/>
+    <text class="h1" x="240" y="656" text-anchor="middle">Explainability</text>
+    <text class="h2" x="240" y="676" text-anchor="middle">SHAP feature contribution</text>
+
+    <rect class="box" x="40" y="720" width="400" height="88" rx="2"/>
+    <text class="h1" x="240" y="752" text-anchor="middle">Insight Generator</text>
+    <text class="h2" x="240" y="772" text-anchor="middle">Rule-based natural language insights</text>
+  </g>
+
+  <!-- Vertical arrows (center x=240): from bottom of box i to top of box i+1 -->
+  <line class="arrow-v" x1="240" y1="108" x2="240" y2="118"/>
+  <line class="arrow-v" x1="240" y1="208" x2="240" y2="218"/>
+  <line class="arrow-v" x1="240" y1="308" x2="240" y2="318"/>
+  <line class="arrow-v" x1="240" y1="408" x2="240" y2="418"/>
+  <line class="arrow-v" x1="240" y1="508" x2="240" y2="518"/>
+  <line class="arrow-v" x1="240" y1="608" x2="240" y2="618"/>
+  <line class="arrow-v" x1="240" y1="708" x2="240" y2="718"/>
+
+  <!-- Baseline comparison (evaluation path) -->
+  <rect class="box-baseline" x="40" y="830" width="400" height="92" rx="2"/>
+  <text class="h1" x="240" y="858" text-anchor="middle">Baseline Comparison</text>
+  <text class="h1" x="240" y="874" text-anchor="middle">(Rule-Based Threshold Method)</text>
+  <text class="h2" x="240" y="894" text-anchor="middle">Thresholds on normalized features to baseline_risk_flag;</text>
+  <text class="h2" x="240" y="908" text-anchor="middle">compared with model High Risk. Evaluation only.</text>
+
+  <line class="arrow-v" x1="240" y1="808" x2="240" y2="826"/>
+
+  <text class="note" x="240" y="936" text-anchor="middle">Uses outputs from Normalization + Risk Scoring stages</text>
+</svg>

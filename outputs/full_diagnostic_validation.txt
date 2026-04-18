@@ -1,0 +1,97 @@
+FULL DIAGNOSTIC VALIDATION
+Data source: C:\Users\abdul\OneDrive\Desktop\MSC AI\Dissertation\Project\sample_invoices.xlsx
+Pipeline: preprocess -> indicators -> normalize -> risk_score -> anomalies -> SHAP
+
+============================================================================
+ 1. SUPPLIER-LEVEL INDICATOR VALIDATION (mean per supplier)
+============================================================================
+               late_payment_ratio  ...  unpaid_ratio
+supplier_name                      ...              
+Supplier_1               0.214286  ...      0.214286
+Supplier_10              0.230769  ...      0.230769
+Supplier_11              0.300000  ...      0.200000
+Supplier_12              0.217391  ...      0.043478
+Supplier_2               0.157895  ...      0.157895
+Supplier_3               0.214286  ...      0.071429
+Supplier_4               0.166667  ...      0.125000
+Supplier_5               0.437500  ...      0.062500
+Supplier_6               0.181818  ...      0.181818
+Supplier_7               0.375000  ...      0.125000
+
+[10 rows x 5 columns]
+
+============================================================================
+ 2. UNIQUENESS CHECK (full dataframe, raw indicator columns)
+============================================================================
+  late_payment_ratio:  nunique = 10
+  revenue_volatility:  nunique = 12
+  client_concentration:  nunique = 12
+  payment_growth:  nunique = 91
+  unpaid_ratio:  nunique = 11
+
+============================================================================
+ 3. RISK SCORE VALIDATION
+============================================================================
+count    200.000000
+mean       0.464301
+std        0.127915
+min        0.201163
+25%        0.358703
+50%        0.446047
+75%        0.556679
+max        0.857085
+Name: risk_score, dtype: float64
+
+risk_level value counts:
+risk_level
+Medium Risk    112
+High Risk       71
+Low Risk        17
+Name: count, dtype: int64
+
+============================================================================
+ 4. ANOMALY DETECTION VALIDATION
+============================================================================
+anomaly_flag
+ 1    182
+-1     18
+Name: count, dtype: int64
+  Anomaly count (-1): 18
+  Percentage of anomalies: 9.00%
+
+============================================================================
+ 5. EXPLAINABILITY SANITY CHECK (first 10 rows)
+============================================================================
+                                           top_risk_factors  risk_score   risk_level
+0          late_payment_ratio, unpaid_ratio, payment_growth    0.593144    High Risk
+1        payment_growth, client_concentration, unpaid_ratio    0.466745  Medium Risk
+2  revenue_volatility, client_concentration, payment_growth    0.481530  Medium Risk
+3          late_payment_ratio, payment_growth, unpaid_ratio    0.625252    High Risk
+4    late_payment_ratio, revenue_volatility, payment_growth    0.459446  Medium Risk
+5    late_payment_ratio, unpaid_ratio, client_concentration    0.501157    High Risk
+6  late_payment_ratio, payment_growth, client_concentration    0.551753    High Risk
+7    late_payment_ratio, client_concentration, unpaid_ratio    0.440895  Medium Risk
+8  late_payment_ratio, payment_growth, client_concentration    0.416603  Medium Risk
+9      late_payment_ratio, unpaid_ratio, revenue_volatility    0.578569    High Risk
+
+============================================================================
+ 6. PAYMENT GROWTH SANITY
+============================================================================
+  min:   -0.980663
+  max:   1.000000
+  mean:  0.179120
+  Within [-1, +1] (clipped pipeline): YES
+
+============================================================================
+ 7. FINAL SUMMARY
+============================================================================
+  Total rows: 200
+
+  Final model features (normalized columns used by IF / SHAP / risk score):
+    - late_payment_ratio_normalized
+    - revenue_volatility_normalized
+    - client_concentration_normalized
+    - payment_growth_normalized
+    - unpaid_ratio_normalized
+
+  Confirmation: no constant columns among model normalized features (PASS).
